@@ -12,6 +12,6 @@ public class PersonagemCatalisador extends Personagem implements AtaqueADistanci
 
     @Override
     public String dispararAtaque() {
-        return "";
+        return getNome() + " desfere uma sequência de golpes mágicos do elemento " + getElemento() + ".";
     }
 }

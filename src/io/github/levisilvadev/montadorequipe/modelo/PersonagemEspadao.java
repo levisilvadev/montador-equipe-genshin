@@ -12,6 +12,6 @@ public class PersonagemEspadao extends Personagem implements AtaqueCorpoACorpo {
 
     @Override
     public String executarCombo() {
-        return "";
+        return getNome() + " desfere um golpe amplo e pesado com seu espadão.";
     }
 }

@@ -12,6 +12,6 @@ public class PersonagemLanca extends Personagem implements AtaqueCorpoACorpo {
 
     @Override
     public String executarCombo() {
-        return "";
+        return getNome() + " avança com uma sequência de estocadas de lança.";
     }
 }

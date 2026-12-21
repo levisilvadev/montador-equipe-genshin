@@ -12,6 +12,6 @@ public class PersonagemArco extends Personagem implements AtaqueADistancia {
 
     @Override
     public String dispararAtaque() {
-        return "";
+        return getNome() + " executa um Tiro com Mira preciso e canaliza o elemento " + getElemento() + ".";
     }
 }
