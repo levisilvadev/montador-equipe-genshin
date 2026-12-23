@@ -14,12 +14,14 @@ public class Main {
         Personagem durin = new PersonagemEspada("Durin", 90, "Pyro");
         Personagem varka = new PersonagemEspadao("Varka", 90, "Anemo");
         Personagem illuga = new PersonagemLanca("Illuga", 80, "Geo");
+        Personagem arlecchino = new PersonagemLanca("Arlecchino", 90, "Pyro");
 
         gerenciador.cadastrar(anastasya);
         gerenciador.cadastrar(mitya);
         gerenciador.cadastrar(durin);
         gerenciador.cadastrar(varka);
         gerenciador.cadastrar(illuga);
+        gerenciador.cadastrar(arlecchino);
 
         for (Personagem personagem : gerenciador.listar()) {
             System.out.println(" | Nome: " + personagem.getNome() + " | Nível: " + personagem.getNivel() + " | Elemento: " + personagem.getElemento() + " | Arma: " + personagem.getArma());
@@ -29,6 +31,16 @@ public class Main {
             } else if (personagem instanceof AtaqueCorpoACorpo) {
                 System.out.println(((AtaqueCorpoACorpo)personagem).executarCombo());
             }
+        }
+
+        System.out.println("\nPersonagens do elemento Pyro:");
+        for (Personagem personagem : gerenciador.filtrarPorElemento("Pyro")) {
+            System.out.println(personagem.getNome());
+        }
+
+        System.out.println("\nPersonagens que usam Lança:");
+        for (Personagem personagem : gerenciador.filtrarPorArma("Lança")) {
+            System.out.println(personagem.getNome());
         }
 
         Equipe equipe = new Equipe();
