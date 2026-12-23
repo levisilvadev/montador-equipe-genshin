@@ -7,7 +7,7 @@ public class PersonagemEspadao extends Personagem implements AtaqueCorpoACorpo {
 
     @Override
     public String getArma() {
-        return "Espadao";
+        return "Espadão";
     }
 
     @Override

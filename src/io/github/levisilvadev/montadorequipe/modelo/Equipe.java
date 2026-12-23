@@ -4,6 +4,7 @@ import io.github.levisilvadev.montadorequipe.excecao.EquipeCheiaException;
 import io.github.levisilvadev.montadorequipe.excecao.PersonagemNaoEncontradoException;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class Equipe {
@@ -14,11 +15,36 @@ public class Equipe {
     }
 
     public void adicionar(MembroEquipe membro) throws EquipeCheiaException {
-        //TODO: validar limite de 4 membros (EquipeCheiaException) e validar se personagem já está na equipe (IllegalArgumentException)
+        String nomeNovo = membro.getPersonagem().getNome();
+
+        for (MembroEquipe membroExistente : membros) {
+            String nomeExistente = membroExistente.getPersonagem().getNome();
+
+            if (nomeExistente.equalsIgnoreCase(nomeNovo)) {
+                throw new IllegalArgumentException("Personagem já está na equipe: " + nomeNovo);
+            }
+        }
+
+        if (membros.size() >= 4) {
+            throw new EquipeCheiaException("A equipe já possui 4 membros.");
+        }
+
+        membros.add(membro);
     }
 
     public void remover(String nome) throws PersonagemNaoEncontradoException {
-        //TODO: buscar pelo nome e remover; lançar exceção se não encontrar
+        Iterator<MembroEquipe> iterator = membros.iterator();
+
+        while (iterator.hasNext()) {
+            MembroEquipe membro = iterator.next();
+
+            if (membro.getPersonagem().getNome().equalsIgnoreCase(nome)) {
+                iterator.remove();
+                return;
+            }
+        }
+
+        throw new PersonagemNaoEncontradoException("Personagem não encontrado: " + nome);
     }
 
     public double nivelMedio() {

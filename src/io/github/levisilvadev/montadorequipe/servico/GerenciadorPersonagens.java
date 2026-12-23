@@ -22,14 +22,36 @@ public class GerenciadorPersonagens {
     }
 
     public Personagem buscarPorNome(String nome) throws PersonagemNaoEncontradoException {
-        return null; //TODO: buscar na lista ou lançar PersonagemNaoEncontradoException
+        for (Personagem personagem : personagens) {
+            if (personagem.getNome().equalsIgnoreCase(nome)) {
+                return personagem;
+            }
+        }
+
+        throw new PersonagemNaoEncontradoException("Personagem não encontrado: " + nome);
     }
 
     public List<Personagem> filtrarPorElemento(String elemento) {
-        return new ArrayList<>(); //TODO: filtrar por elemento
+        List<Personagem> resultado = new ArrayList<>();
+
+        for (Personagem personagem : personagens) {
+            if (personagem.getElemento().equalsIgnoreCase(elemento)) {
+                resultado.add(personagem);
+            }
+        }
+
+        return resultado;
     }
 
     public List<Personagem> filtrarPorArma(String arma) {
-        return new ArrayList<>(); //TODO: filtrar por arma
+        List<Personagem> resultado = new ArrayList<>();
+
+        for (Personagem personagem : personagens) {
+            if (personagem.getArma().equalsIgnoreCase(arma)) {
+                resultado.add(personagem);
+            }
+        }
+
+        return resultado;
     }
 }
